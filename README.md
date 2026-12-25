@@ -1,6 +1,6 @@
-# gh-pr-artifact-ja
+# pr-artifacts-skill
 
-このリポジトリの `gh-pr-artifact` は GitHub のプルリクエスト（PR）に画面比較やテスト結果を添えるための日本語スキルだ。
+`pr-artifacts-skill` を使うと、GitHub のプルリクエスト（PR）に画面比較やテスト結果を添えられる。
 PR に添える HTML や Markdown の文書を PR artifacts と呼ぶ。
 [GitHub 公式のサンプル](https://github.com/github/pr-artifacts-getting-started/pull/1/artifacts/5)ではスライダーを動かして変更前後の画面を比較できる。
 
@@ -22,13 +22,13 @@ PR に添える HTML や Markdown の文書を PR artifacts と呼ぶ。
 
 ### 1. スキルをインストールする
 
-macOS や Linux で [Codex](https://developers.openai.com/codex/skills/) を使う場合は [Git](https://git-scm.com/downloads) でスキルを `~/.agents/skills/gh-pr-artifact` に配置する。
+macOS や Linux で [Codex](https://developers.openai.com/codex/skills/) を使う場合は [Git](https://git-scm.com/downloads) でスキルを `~/.agents/skills/pr-artifacts-skill` に配置する。
 
 ```sh
-git clone https://github.com/shunya-mabuchi/gh-pr-artifact-ja.git "$HOME/.agents/skills/gh-pr-artifact"
+git clone https://github.com/shunya-mabuchi/pr-artifacts-skill.git "$HOME/.agents/skills/pr-artifacts-skill"
 ```
 
-Codex CLI または IDE 拡張で新しいセッションを開き、`$` を入力してスキルの候補に `gh-pr-artifact` が表示されるか確認する。
+Codex CLI または IDE 拡張で新しいセッションを開き、`$` を入力してスキルの候補に `pr-artifacts-skill` が表示されるか確認する。
 
 ### 2. GitHub CLI 拡張をインストールする
 
@@ -54,7 +54,7 @@ GitHub.com のプロフィール画像から「Feature preview」を開き、[Pu
 Codex に次の依頼を入力すると、PR を変更せずに公開済みの PR artifacts を確認できる。
 
 ```text
-$gh-pr-artifact
+$pr-artifacts-skill
 https://github.com/github/pr-artifacts-getting-started/pull/1
 全コミットを対象に PR artifacts の一覧を取得して。
 Visual Diff の URL と、何を比較できるかを教えて。
@@ -72,7 +72,7 @@ gh pr-artifact list https://github.com/github/pr-artifacts-getting-started/pull/
 対象のリポジトリを Codex で開き、例の URL を自分の PR の URL に置き換えて依頼する。
 
 ```text
-$gh-pr-artifact
+$pr-artifacts-skill
 https://github.com/OWNER/REPO/pull/123
 一覧画面を変更前後で比較する HTML を作って。
 同じテストデータで PC とスマートフォンの画面を撮影して。
@@ -85,7 +85,7 @@ https://github.com/OWNER/REPO/pull/123
 新しい名前で公開するには同じ会話で次のように依頼する。
 
 ```text
-$gh-pr-artifact
+$pr-artifacts-skill
 確認した HTML を先ほどの PR に visual-diff という名前で公開して。
 同じ名前がすでにあれば更新せずに止めて。
 公開後に PR artifacts の URL を教えて。
@@ -97,7 +97,7 @@ PR 本文は変更されず、コメントも投稿されない。
 ## スキルと拡張を更新する
 
 ```sh
-git -C "$HOME/.agents/skills/gh-pr-artifact" pull --ff-only
+git -C "$HOME/.agents/skills/pr-artifacts-skill" pull --ff-only
 gh extension upgrade github/gh-pr-artifact
 ```
 

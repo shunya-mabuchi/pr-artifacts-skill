@@ -1,8 +1,9 @@
 ---
-name: gh-pr-artifact
+name: pr-artifacts-skill
 description: >-
-  GitHub の PR にテスト結果、画面の比較、操作動画を PR artifacts として添えるときに使う。
-  GitHub CLI 拡張 gh-pr-artifact で Markdown と埋め込み HTML の PR artifacts を一覧表示、閲覧、公開、編集、復元、削除する。
+  GitHub の PR に検証結果を PR artifacts として添えるときに使う。
+  変更内容に応じて比較スライダーや操作動画、テスト結果の表を作成する。
+  公式の GitHub CLI 拡張 gh-pr-artifact で Markdown と埋め込み HTML の PR artifacts を一覧表示、閲覧、公開、編集、復元、削除する。
   Markdown にはローカルの画像や動画も添付できる。GitHub Actions の成果物の管理、PR 本文の編集、コメントの投稿には使わない。
 ---
 
