@@ -1,6 +1,6 @@
 # pr-artifacts-skill
 
-`pr-artifacts-skill` を使うと、GitHub のプルリクエスト（PR）に画面比較やテスト結果を添えられる。
+[Agent Skills](https://agentskills.io/) に対応する AI エージェントで `pr-artifacts-skill` を使うと、GitHub のプルリクエスト（PR）に画面比較やテスト結果を添えられる。
 PR に添える HTML や Markdown の文書を PR artifacts と呼ぶ。
 [GitHub 公式のサンプル](https://github.com/github/pr-artifacts-getting-started/pull/1/artifacts/5)ではスライダーを動かして変更前後の画面を比較できる。
 
@@ -22,13 +22,25 @@ PR に添える HTML や Markdown の文書を PR artifacts と呼ぶ。
 
 ### 1. スキルをインストールする
 
-macOS や Linux で [Codex](https://developers.openai.com/codex/skills/) を使う場合は [Git](https://git-scm.com/downloads) でスキルを `~/.agents/skills/pr-artifacts-skill` に配置する。
+macOS や Linux では [Git](https://git-scm.com/downloads) を使い、エージェントに合わせてインストール先を選ぶ。
+
+| エージェントの例 | インストール先 | 呼び出し方 |
+|---|---|---|
+| [Grok Build（Agents Window）](https://docs.grok.com/build/agents-window/skills) | `~/.agents/skills/pr-artifacts-skill` | `/` を入力して `pr-artifacts-skill` を選ぶ。 |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/pr-artifacts-skill` | `/pr-artifacts-skill` を入力する。 |
+| [Codex CLI・IDE 拡張](https://developers.openai.com/codex/skills/) | `~/.agents/skills/pr-artifacts-skill` | `$pr-artifacts-skill` を入力する。 |
+
+Grok Build と Codex では次のコマンドを実行する。
 
 ```sh
 git clone https://github.com/shunya-mabuchi/pr-artifacts-skill.git "$HOME/.agents/skills/pr-artifacts-skill"
 ```
 
-Codex CLI または IDE 拡張で新しいセッションを開き、`$` を入力してスキルの候補に `pr-artifacts-skill` が表示されるか確認する。
+Claude Code では次のコマンドを実行する。
+
+```sh
+git clone https://github.com/shunya-mabuchi/pr-artifacts-skill.git "$HOME/.claude/skills/pr-artifacts-skill"
+```
 
 ### 2. GitHub CLI 拡張をインストールする
 
@@ -51,10 +63,9 @@ GitHub.com のプロフィール画像から「Feature preview」を開き、[Pu
 
 ### GitHub 公式のサンプルを読む
 
-Codex に次の依頼を入力すると、PR を変更せずに公開済みの PR artifacts を確認できる。
+[インストール時の表](#1-スキルをインストールする)を参考に `pr-artifacts-skill` を呼び出し、次のように依頼する。
 
 ```text
-$pr-artifacts-skill
 https://github.com/github/pr-artifacts-getting-started/pull/1
 全コミットを対象に PR artifacts の一覧を取得して。
 Visual Diff の URL と、何を比較できるかを教えて。
@@ -69,10 +80,9 @@ gh pr-artifact list https://github.com/github/pr-artifacts-getting-started/pull/
 
 ### 自分の PR で画面を比較する
 
-対象のリポジトリを Codex で開き、例の URL を自分の PR の URL に置き換えて依頼する。
+対象のリポジトリをエージェントで開き、例の URL を自分の PR の URL に置き換えて依頼する。
 
 ```text
-$pr-artifacts-skill
 https://github.com/OWNER/REPO/pull/123
 一覧画面を変更前後で比較する HTML を作って。
 同じテストデータで PC とスマートフォンの画面を撮影して。
@@ -81,11 +91,10 @@ https://github.com/OWNER/REPO/pull/123
 ```
 
 保存した HTML をブラウザーで開き、画面の違いを確認できるか、個人情報や認証情報が映っていないかを確かめる。
-同じ PR に自分が公開した PR artifacts と同じ名前で再公開すると、本文全体が置き換えられる。
+同じ PR に同じ名前で再公開すると、自分がその名前で公開した PR artifacts の内容がすべて置き換えられる。
 新しい名前で公開するには同じ会話で次のように依頼する。
 
 ```text
-$pr-artifacts-skill
 確認した HTML を先ほどの PR に visual-diff という名前で公開して。
 同じ名前がすでにあれば更新せずに止めて。
 公開後に PR artifacts の URL を教えて。
@@ -96,8 +105,10 @@ PR 本文は変更されず、コメントも投稿されない。
 
 ## スキルと拡張を更新する
 
+スキルをインストールした `pr-artifacts-skill` フォルダで次のコマンドを実行する。
+
 ```sh
-git -C "$HOME/.agents/skills/pr-artifacts-skill" pull --ff-only
+git pull --ff-only
 gh extension upgrade github/gh-pr-artifact
 ```
 
